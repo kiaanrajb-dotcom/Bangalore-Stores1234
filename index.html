@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangalore Stores – CR Patna's Trusted Family Fashion Destination</title>
+<meta name="description" content="Bangalore Stores, Channarayapatna – Premium family fashion showroom with men's, women's, kids clothing, sarees, suiting, and branded collections across multiple floors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --maroon:#6b1d1d;--maroon-dark:#4a1212;--maroon-light:#8b2828;
+  --gold:#c9a227;--gold-light:#e8c45a;--gold-pale:#f5e6b0;
+  --cream:#faf6ef;--beige:#f0e8d8;--beige-mid:#e8d8c0;
+  --charcoal:#2c2c2c;--charcoal-mid:#4a4a4a;--charcoal-light:#6a6a6a;
+  --white:#ffffff;
+  --glass:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.15);
+  --shadow:0 20px 60px rgba(107,29,29,0.12);
+  --shadow-gold:0 8px 30px rgba(201,162,39,0.2);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--charcoal);font-family:'Jost',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--maroon);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,background 0.2s;mix-blend-mode:multiply}
+#cursor-ring{position:fixed;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease-out;opacity:0.7}
+body.link-hovered #cursor{width:16px;height:16px;background:var(--gold)}
+body.link-hovered #cursor-ring{width:44px;height:44px;border-color:var(--maroon)}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--maroon-dark);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease}
+#loader.hide{opacity:0;pointer-events:none}
+.loader-ornament{font-size:48px;animation:float 2s ease-in-out infinite;color:var(--gold)}
+.loader-brand{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--cream);margin-top:16px;letter-spacing:6px;font-weight:300}
+.loader-tagline{font-size:11px;color:rgba(201,162,39,0.8);letter-spacing:5px;text-transform:uppercase;margin-top:8px}
+.loader-bar{width:180px;height:1px;background:rgba(201,162,39,0.2);margin-top:28px;overflow:hidden}
+.loader-progress{height:100%;background:var(--gold);animation:loadBar 2.5s ease forwards}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes loadBar{from{width:0}to{width:100%}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:22px 48px;display:flex;align-items:center;justify-content:space-between;transition:all 0.5s ease}
+nav.scrolled{background:rgba(250,246,239,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,162,39,0.15);padding:14px 48px;box-shadow:0 4px 30px rgba(107,29,29,0.06)}
+.nav-logo{display:flex;flex-direction:column;line-height:1}
+.nav-logo-main{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--maroon);letter-spacing:2px}
+.nav-logo-sub{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--charcoal-mid);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s;position:relative;font-weight:500}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s}
+.nav-links a:hover{color:var(--maroon)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--maroon);border:none;color:var(--cream);padding:10px 22px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:none;transition:all 0.3s;font-family:'Jost',sans-serif;font-weight:500}
+.nav-cta:hover{background:var(--maroon-dark);transform:translateY(-1px)}
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px}
+.nav-ham span{width:24px;height:1.5px;background:var(--maroon);transition:all 0.3s;display:block}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--maroon-dark)}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 30% 50%, rgba(107,29,29,0.9) 0%, transparent 60%),
+  radial-gradient(ellipse at 80% 30%, rgba(74,18,18,0.8) 0%, transparent 50%),
+  radial-gradient(ellipse at 60% 90%, rgba(201,162,39,0.08) 0%, transparent 40%),
+  #2a0808}
+.hero-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,162,39,0.03) 0px,rgba(201,162,39,0.03) 1px,transparent 1px,transparent 40px),repeating-linear-gradient(-45deg,rgba(201,162,39,0.03) 0px,rgba(201,162,39,0.03) 1px,transparent 1px,transparent 40px);pointer-events:none}
+.hero-side-text{position:absolute;right:-60px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:11px;letter-spacing:8px;text-transform:uppercase;color:rgba(201,162,39,0.3);white-space:nowrap}
+.hero-content{position:relative;z-index:2;padding:120px 80px 80px;max-width:1300px;width:100%}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:28px;animation:fadeInUp 1s ease both}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--gold)}
+.hero-eyebrow span{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,100px);font-weight:300;line-height:0.95;color:var(--cream);margin-bottom:28px;animation:fadeInUp 1.1s ease both;animation-delay:0.15s}
+.hero-title em{font-style:italic;color:var(--gold-light);display:block}
+.hero-sub{font-size:15px;color:rgba(250,246,239,0.6);max-width:480px;line-height:1.8;margin-bottom:48px;animation:fadeInUp 1.1s ease both;animation-delay:0.3s;font-weight:300}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeInUp 1.1s ease both;animation-delay:0.45s}
+.btn-primary{background:var(--gold);color:var(--maroon-dark);border:none;padding:16px 36px;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:none;transition:all 0.4s;font-family:'Jost',sans-serif;font-weight:600;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--gold-light);transform:translateX(-100%);transition:transform 0.4s ease}
+.btn-primary:hover::before{transform:translateX(0)}
+.btn-primary span{position:relative;z-index:1}
+.btn-outline{background:transparent;color:var(--cream);border:1px solid rgba(250,246,239,0.3);padding:16px 36px;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:none;transition:all 0.4s;font-family:'Jost',sans-serif;font-weight:500}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:60px;margin-top:70px;animation:fadeInUp 1.1s ease both;animation-delay:0.6s;padding-top:48px;border-top:1px solid rgba(201,162,39,0.15)}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--gold-light);line-height:1}
+.hero-stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(250,246,239,0.4);margin-top:6px}
+.hero-scroll{position:absolute;bottom:36px;right:80px;display:flex;align-items:center;gap:12px;animation:fadeIn 2s ease 1.5s both}
+.hero-scroll span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,162,39,0.5)}
+.scroll-line{width:50px;height:1px;background:linear-gradient(to right,rgba(201,162,39,0.5),transparent)}
+
+/* SECTIONS */
+section{padding:100px 48px;position:relative}
+.max-w{max-width:1200px;margin:0 auto}
+.section-tag{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.section-tag-line{width:30px;height:1px;background:var(--gold)}
+.section-tag span{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,58px);font-weight:300;line-height:1.1;color:var(--charcoal)}
+.section-title em{font-style:italic;color:var(--maroon)}
+
+/* ABOUT */
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
+.about-text p{font-size:15px;color:var(--charcoal-light);line-height:1.9;margin-bottom:20px;font-weight:300}
+.about-highlight{border-left:2px solid var(--gold);padding:20px 24px;background:rgba(201,162,39,0.04);margin:28px 0}
+.about-highlight p{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--maroon);line-height:1.5;margin:0}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-card{background:var(--cream);border:1px solid rgba(201,162,39,0.15);padding:24px;transition:all 0.4s ease;cursor:none;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width 0.4s ease}
+.about-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);background:var(--white)}
+.about-card:hover::before{width:100%}
+.about-card-icon{font-size:26px;margin-bottom:12px}
+.about-card h4{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--maroon);margin-bottom:6px}
+.about-card p{font-size:12px;color:var(--charcoal-light);line-height:1.6;font-weight:300}
+
+/* CATEGORIES */
+#categories{background:var(--cream)}
+.cat-intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;gap:40px;flex-wrap:wrap}
+.cat-desc{font-size:14px;color:var(--charcoal-light);max-width:400px;line-height:1.8;font-weight:300}
+.cat-tabs{display:flex;gap:0;border:1px solid rgba(107,29,29,0.15);overflow:hidden;flex-shrink:0}
+.cat-tab{padding:10px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:none;background:transparent;border:none;font-family:'Jost',sans-serif;font-weight:500;color:var(--charcoal-light);transition:all 0.3s;border-right:1px solid rgba(107,29,29,0.1)}
+.cat-tab:last-child{border-right:none}
+.cat-tab.active{background:var(--maroon);color:var(--cream)}
+.cat-tab:hover:not(.active){background:rgba(107,29,29,0.05);color:var(--maroon)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat-panel{display:none}
+.cat-panel.active{display:grid}
+.cat-card{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--maroon-dark);cursor:none}
+.cat-card-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:80px;transition:transform 0.6s ease;opacity:0.15}
+.cat-card:hover .cat-card-bg{transform:scale(1.1)}
+.cat-card-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(74,18,18,0.95) 0%,rgba(74,18,18,0.4) 50%,transparent 100%)}
+.cat-card-content{position:absolute;bottom:0;left:0;right:0;padding:28px;transform:translateY(8px);transition:transform 0.4s ease}
+.cat-card:hover .cat-card-content{transform:translateY(0)}
+.cat-card-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:500}
+.cat-card h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);font-weight:400;margin-bottom:8px}
+.cat-card p{font-size:12px;color:rgba(250,246,239,0.6);line-height:1.6;opacity:0;transition:opacity 0.4s ease;font-weight:300}
+.cat-card:hover p{opacity:1}
+.cat-card-arrow{position:absolute;top:24px;right:24px;width:36px;height:36px;border:1px solid rgba(201,162,39,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;opacity:0;transition:all 0.4s ease}
+.cat-card:hover .cat-card-arrow{opacity:1;border-color:var(--gold)}
+
+/* FLOORS */
+#floors{background:var(--white)}
+.floors-intro{text-align:center;max-width:600px;margin:0 auto 70px;padding-bottom:0}
+.floors-intro p{font-size:14px;color:var(--charcoal-light);line-height:1.9;margin-top:20px;font-weight:300}
+.floors-layout{display:flex;flex-direction:column;gap:3px}
+.floor-row{display:grid;grid-template-columns:auto 1fr;gap:3px;min-height:180px}
+.floor-label{width:120px;background:var(--maroon);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;position:relative}
+.floor-label::after{content:'';position:absolute;right:-18px;top:50%;transform:translateY(-50%);border:9px solid transparent;border-left-color:var(--maroon);z-index:2}
+.floor-num{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-light);line-height:1;font-weight:300}
+.floor-name{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(250,246,239,0.6);margin-top:6px}
+.floor-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:3px}
+.floor-item{background:var(--cream);padding:24px 20px;position:relative;overflow:hidden;cursor:none;transition:all 0.35s ease;display:flex;flex-direction:column;justify-content:space-between}
+.floor-item::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height 0.35s ease}
+.floor-item:hover{background:var(--maroon);transform:translateY(-2px);z-index:2}
+.floor-item:hover::before{height:100%}
+.floor-item:hover .floor-item-icon{color:var(--gold-light)}
+.floor-item:hover h4{color:var(--cream)}
+.floor-item:hover p{color:rgba(250,246,239,0.6)}
+.floor-item-icon{font-size:22px;margin-bottom:10px;color:var(--maroon);transition:color 0.35s}
+.floor-item h4{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--charcoal);margin-bottom:6px;font-weight:600;transition:color 0.35s;line-height:1.3}
+.floor-item p{font-size:11px;color:var(--charcoal-light);line-height:1.5;transition:color 0.35s;font-weight:300}
+.floor-row-women .floor-label{background:linear-gradient(135deg,#8b1a3a,#6b1d1d)}
+.floor-row-women .floor-label::after{border-left-color:#8b1a3a}
+.floor-row-suits .floor-label{background:linear-gradient(135deg,#1a2a3a,#2c2c2c)}
+.floor-row-suits .floor-label::after{border-left-color:#1a2a3a}
+.floor-row-kids .floor-label{background:linear-gradient(135deg,#3a5a1a,#4a6a2a)}
+.floor-row-kids .floor-label::after{border-left-color:#3a5a1a}
+
+/* BRANDS */
+#brands{background:var(--cream)}
+.brands-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
+.brand-card{background:var(--white);border:1px solid rgba(201,162,39,0.12);padding:36px 24px;text-align:center;cursor:none;transition:all 0.4s ease;position:relative;overflow:hidden}
+.brand-card::after{content:'';position:absolute;inset:0;border:1px solid var(--gold);opacity:0;transition:opacity 0.4s ease;pointer-events:none}
+.brand-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-gold)}
+.brand-card:hover::after{opacity:1}
+.brand-icon{font-size:36px;margin-bottom:16px;display:block}
+.brand-card h4{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--maroon);margin-bottom:8px;font-weight:600}
+.brand-card p{font-size:12px;color:var(--charcoal-light);line-height:1.6;font-weight:300}
+.brand-badge{display:inline-block;margin-top:14px;padding:5px 14px;background:rgba(201,162,39,0.08);border:1px solid rgba(201,162,39,0.2);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+/* SAREE SPECIAL */
+#saree-special{background:linear-gradient(135deg,#3a0a0a,#4a1212);position:relative;overflow:hidden}
+#saree-special::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(60deg,rgba(201,162,39,0.04) 0px,rgba(201,162,39,0.04) 1px,transparent 1px,transparent 50px);pointer-events:none}
+.saree-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.saree-text .section-title{color:var(--cream)}
+.saree-text .section-title em{color:var(--gold-light)}
+.saree-text p{font-size:15px;color:rgba(250,246,239,0.65);line-height:1.9;margin-top:24px;margin-bottom:36px;font-weight:300}
+.saree-list{display:flex;flex-direction:column;gap:14px}
+.saree-item{display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.1);transition:all 0.3s;cursor:none}
+.saree-item:hover{background:rgba(201,162,39,0.06);border-color:rgba(201,162,39,0.25);transform:translateX(6px)}
+.saree-item-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.saree-item span{font-size:13px;color:rgba(250,246,239,0.8);font-weight:400}
+.saree-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.saree-swatch{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden;cursor:none;transition:all 0.4s}
+.saree-swatch::after{content:attr(data-label);position:absolute;bottom:0;left:0;right:0;padding:10px;background:rgba(0,0,0,0.6);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-align:center;transform:translateY(100%);transition:transform 0.3s}
+.saree-swatch:hover{transform:scale(1.03)}
+.saree-swatch:hover::after{transform:translateY(0)}
+.sw1{background:linear-gradient(135deg,#8b1a3a,#c4255a)}
+.sw2{background:linear-gradient(135deg,#1a3a6b,#2a5aa0)}
+.sw3{background:linear-gradient(135deg,#1a5a2a,#2a8a40)}
+.sw4{background:linear-gradient(135deg,#5a3a0a,#8a5c15)}
+
+/* WHY CHOOSE */
+#why{background:var(--beige)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
+.why-card{background:var(--white);padding:32px 24px;border-bottom:2px solid transparent;transition:all 0.4s ease;cursor:none;text-align:center}
+.why-card:hover{border-bottom-color:var(--gold);transform:translateY(-4px);box-shadow:0 10px 40px rgba(107,29,29,0.08)}
+.why-icon{width:56px;height:56px;border-radius:50%;background:rgba(107,29,29,0.06);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 18px;transition:background 0.4s}
+.why-card:hover .why-icon{background:rgba(201,162,39,0.1)}
+.why-card h4{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--maroon);margin-bottom:10px;font-weight:600}
+.why-card p{font-size:12px;color:var(--charcoal-light);line-height:1.7;font-weight:300}
+
+/* STORE EXPERIENCE */
+#experience{background:var(--white)}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.exp-card{position:relative;overflow:hidden;cursor:none}
+.exp-card-inner{background:var(--cream);height:280px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;overflow:hidden;transition:all 0.5s ease}
+.exp-card:hover .exp-card-inner{background:var(--maroon-dark)}
+.exp-card-inner::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(107,29,29,0.8),transparent);opacity:0;transition:opacity 0.4s}
+.exp-card:hover .exp-card-inner::before{opacity:1}
+.exp-card-text{padding:20px;background:var(--white);border-bottom:2px solid var(--beige);transition:border-color 0.3s}
+.exp-card:hover .exp-card-text{border-bottom-color:var(--gold)}
+.exp-card-text h4{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--charcoal);margin-bottom:6px;font-weight:600}
+.exp-card-text p{font-size:12px;color:var(--charcoal-light);line-height:1.6;font-weight:300}
+
+/* LOCATION */
+#location{background:var(--maroon-dark);position:relative;overflow:hidden}
+#location::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(201,162,39,0.03) 0,rgba(201,162,39,0.03) 1px,transparent 1px,transparent 60px);pointer-events:none}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;position:relative;z-index:1}
+.location-text .section-title{color:var(--cream)}
+.location-text .section-title em{color:var(--gold-light)}
+.location-cards{display:flex;flex-direction:column;gap:14px;margin-top:36px}
+.loc-card{display:flex;align-items:flex-start;gap:16px;padding:20px 24px;background:rgba(255,255,255,0.05);border:1px solid rgba(201,162,39,0.1);transition:all 0.3s;cursor:none}
+.loc-card:hover{background:rgba(201,162,39,0.06);border-color:rgba(201,162,39,0.25);transform:translateX(4px)}
+.loc-card-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.loc-card-info h5{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:500}
+.loc-card-info p{font-size:14px;color:rgba(250,246,239,0.8);line-height:1.6;font-weight:300}
+.location-map{position:relative}
+.map-container{background:rgba(255,255,255,0.05);border:1px solid rgba(201,162,39,0.15);overflow:hidden;height:380px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;position:relative}
+.map-pin-wrapper{display:flex;flex-direction:column;align-items:center;gap:8px}
+.map-pin{width:50px;height:50px;border-radius:50% 50% 50% 0;background:var(--maroon);transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;animation:pinBounce 2s ease-in-out infinite;box-shadow:0 8px 20px rgba(107,29,29,0.4)}
+.map-pin-inner{transform:rotate(45deg);font-size:20px}
+@keyframes pinBounce{0%,100%{transform:rotate(-45deg) translateY(0)}50%{transform:rotate(-45deg) translateY(-8px)}}
+.map-ripple{position:absolute;width:80px;height:80px;border-radius:50%;border:1px solid rgba(107,29,29,0.3);animation:ripple 2s ease-out infinite}
+.map-ripple:nth-child(2){animation-delay:0.6s;width:120px;height:120px}
+.map-ripple:nth-child(3){animation-delay:1.2s;width:160px;height:160px}
+@keyframes ripple{0%{opacity:1;transform:scale(0.8)}100%{opacity:0;transform:scale(1.5)}}
+.map-label{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--cream);font-weight:400;text-align:center;margin-top:16px}
+.map-sub{font-size:11px;letter-spacing:3px;color:rgba(201,162,39,0.6);text-transform:uppercase;text-align:center}
+.map-cta{margin-top:20px;text-align:center}
+.map-cta a{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:var(--gold);color:var(--maroon-dark);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;text-decoration:none;transition:all 0.3s;font-family:'Jost',sans-serif}
+.map-cta a:hover{background:var(--gold-light);transform:translateY(-2px)}
+
+/* CONTACT */
+#contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px}
+.contact-phone-card{background:var(--maroon);padding:40px;position:relative;overflow:hidden;cursor:none;transition:all 0.4s}
+.contact-phone-card::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(201,162,39,0.1);transition:transform 0.5s}
+.contact-phone-card:hover::before{transform:scale(2)}
+.contact-phone-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.phone-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,162,39,0.7);margin-bottom:16px;font-weight:500}
+.phone-number{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--cream);font-weight:300;line-height:1;margin-bottom:24px}
+.phone-actions{display:flex;gap:12px;flex-wrap:wrap}
+.phone-btn{padding:12px 22px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:none;font-family:'Jost',sans-serif;font-weight:500;transition:all 0.3s;border:none;display:flex;align-items:center;gap:8px}
+.phone-btn-call{background:var(--gold);color:var(--maroon-dark)}
+.phone-btn-call:hover{background:var(--gold-light)}
+.phone-btn-copy{background:transparent;color:var(--cream);border:1px solid rgba(250,246,239,0.3)}
+.phone-btn-copy:hover{border-color:var(--gold);color:var(--gold)}
+.contact-info-cards{display:flex;flex-direction:column;gap:16px}
+.contact-info-card{display:flex;align-items:flex-start;gap:18px;padding:22px 24px;background:var(--white);border:1px solid rgba(201,162,39,0.1);transition:all 0.3s;cursor:none}
+.contact-info-card:hover{border-color:var(--gold);transform:translateX(4px);box-shadow:4px 0 20px rgba(107,29,29,0.06)}
+.contact-info-icon{width:42px;height:42px;background:rgba(107,29,29,0.06);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-info-text h5{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:500}
+.contact-info-text p{font-size:13px;color:var(--charcoal-mid);line-height:1.6;font-weight:400}
+
+/* STICKY ACTIONS */
+.sticky-actions{position:fixed;bottom:32px;right:32px;display:flex;flex-direction:column;gap:10px;z-index:500;opacity:0;transform:translateY(20px);transition:all 0.4s ease}
+.sticky-actions.visible{opacity:1;transform:translateY(0)}
+.sticky-btn{display:flex;align-items:center;gap:10px;padding:12px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:none;font-family:'Jost',sans-serif;font-weight:500;text-decoration:none;transition:all 0.3s;border:none;white-space:nowrap}
+.sticky-call{background:var(--maroon);color:var(--cream)}
+.sticky-call:hover{background:var(--maroon-dark);transform:translateX(-4px)}
+.sticky-dir{background:var(--gold);color:var(--maroon-dark)}
+.sticky-dir:hover{background:var(--gold-light);transform:translateX(-4px)}
+
+/* FOOTER */
+footer{background:#1a0505;padding:70px 48px 32px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:48px;right:48px;height:1px;background:linear-gradient(to right,transparent,rgba(201,162,39,0.3),transparent)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--cream);font-weight:300;letter-spacing:2px;margin-bottom:4px}
+.footer-brand-sub{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.footer-brand-desc{font-size:12px;color:rgba(250,246,239,0.4);line-height:1.8;font-weight:300}
+.footer-col h5{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:rgba(250,246,239,0.45);text-decoration:none;transition:color 0.3s;font-weight:300;display:flex;align-items:center;gap:6px}
+.footer-links a:hover{color:var(--cream)}
+.footer-links a::before{content:'—';font-size:10px;color:rgba(201,162,39,0.4)}
+.footer-bottom{border-top:1px solid rgba(201,162,39,0.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-bottom-text{font-size:11px;color:rgba(250,246,239,0.25);font-weight:300}
+.footer-bottom-badge{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(201,162,39,0.4)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:18px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links,.nav-cta{display:none}
+  .nav-ham{display:flex}
+  .hero-content{padding:100px 24px 60px}
+  .hero-stats{gap:30px;flex-wrap:wrap}
+  section{padding:70px 24px}
+  .about-grid,.contact-grid,.location-grid,.saree-inner{grid-template-columns:1fr;gap:40px}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .brands-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .exp-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .floor-row{grid-template-columns:1fr}
+  .floor-label{width:100%;flex-direction:row;gap:16px;justify-content:flex-start}
+  .floor-label::after{display:none}
+  .floor-cards{grid-template-columns:1fr 1fr}
+  .saree-visual{grid-template-columns:1fr 1fr}
+  .sticky-actions{bottom:20px;right:16px}
+  footer{padding:50px 24px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-ornament">✦</div>
+  <div class="loader-brand">Bangalore Stores</div>
+  <div class="loader-tagline">CR Patna · Est. Family Fashion</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-main">Bangalore Stores</div>
+    <div class="nav-logo-sub">CR Patna · Karnataka</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#floors">Floors</a></li>
+    <li><a href="#saree-special">Sarees</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#location">Visit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Visit Store</button>
+  <div class="nav-ham" id="navHam">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-side-text">Channarayapatna · Karnataka · Since Generations</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>CR Patna's Premier Fashion Destination</span>
+    </div>
+    <h1 class="hero-title">
+      Fashion For<br>
+      <em>Every Generation</em>
+    </h1>
+    <p class="hero-sub">Discover quality clothing, trend collections, affordable fashion, and styles for every age — all under one roof. Trusted by families across Channarayapatna.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><span>Explore Collections</span></button>
+      <button class="btn-outline" onclick="document.getElementById('floors').scrollIntoView({behavior:'smooth'})">View All Floors</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">4+</div>
+        <div class="hero-stat-label">Floors of Fashion</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">1000s</div>
+        <div class="hero-stat-label">of Styles Available</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">All</div>
+        <div class="hero-stat-label">Ages & Occasions</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">CR</div>
+        <div class="hero-stat-label">Patna's Trusted Store</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="max-w">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-tag"><div class="section-tag-line"></div><span>Our Story</span></div>
+        <h2 class="section-title">Trusted by Families,<br><em>For Generations</em></h2>
+        <div class="about-highlight">
+          <p>"Bangalore Stores has been the heart of fashion in CR Patna — where every family finds their perfect style."</p>
+        </div>
+        <p>For generations, Bangalore Stores has stood as Channarayapatna's most trusted destination for family fashion. We bring together quality garments, affordable pricing, and an extraordinary range of styles — from traditional ethnic wear to modern trend collections.</p>
+        <p>Our spacious, multi-floor showroom is designed for the whole family. Walk in and explore dedicated sections for men, women, kids, sarees, suits, and branded collections — all under one roof with a warm, welcoming atmosphere.</p>
+      </div>
+      <div class="about-cards reveal reveal-delay-1">
+        <div class="about-card">
+          <div class="about-card-icon">👔</div>
+          <h4>Men's Fashion</h4>
+          <p>Complete wardrobe — casual, formal, ethnic, everyday essentials and more.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">👗</div>
+          <h4>Women's Collection</h4>
+          <p>Sarees, ethnic wear, festive fashion, modern trends for every taste.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">👶</div>
+          <h4>Kids Wear</h4>
+          <p>Trendy, comfortable, and festive clothing for children of all ages.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🏠</div>
+          <h4>Family Shopping</h4>
+          <p>One destination for the entire family — organized, spacious, easy to browse.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">✨</div>
+          <h4>Trend Collections</h4>
+          <p>Always updated with the latest styles and seasonal fashion trends.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">💎</div>
+          <h4>Affordable Quality</h4>
+          <p>Premium fabrics and quality garments at prices that make sense for every family.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="max-w">
+    <div class="cat-intro reveal">
+      <div>
+        <div class="section-tag"><div class="section-tag-line"></div><span>Shop By Category</span></div>
+        <h2 class="section-title">Browse Our<br><em>Collections</em></h2>
+      </div>
+      <div>
+        <p class="cat-desc">From everyday essentials to festive occasion wear — we have something beautiful for everyone in your family.</p>
+        <div class="cat-tabs" style="margin-top:20px">
+          <button class="cat-tab active" data-tab="men">Men</button>
+          <button class="cat-tab" data-tab="women">Women</button>
+          <button class="cat-tab" data-tab="kids">Kids</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Men's Panel -->
+    <div class="cat-panel active" id="tab-men">
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-card-bg">👔</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Men's</div>
+            <h3>Formal Wear</h3>
+            <p>Crisp shirts, trousers, blazers for every professional occasion.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-card-bg">🧥</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Men's</div>
+            <h3>Casual Collection</h3>
+            <p>Comfortable everyday wear — T-shirts, casual shirts, relaxed fits.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-card-bg">🧣</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Men's</div>
+            <h3>Ethnic Wear</h3>
+            <p>Kurtas, dhotis, sherwanis for festivals and traditional occasions.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Women's Panel -->
+    <div class="cat-panel" id="tab-women">
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-card-bg" style="color:#c4255a">🥻</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Women's</div>
+            <h3>Saree Collection</h3>
+            <p>Silk, cotton, georgette, designer sarees for every occasion.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-card-bg">👘</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Women's</div>
+            <h3>Ethnic Fashion</h3>
+            <p>Salwar kameez, lehengas, and traditional Indian fashion.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-card-bg">✨</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Women's</div>
+            <h3>Festive Collections</h3>
+            <p>Stunning festive and occasion wear for weddings and celebrations.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kids' Panel -->
+    <div class="cat-panel" id="tab-kids">
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-card-bg">🧒</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Kids'</div>
+            <h3>Trendy Kids Wear</h3>
+            <p>Stylish, age-appropriate fashion your kids will love wearing.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-card-bg">🎈</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Kids'</div>
+            <h3>Festive Wear</h3>
+            <p>Adorable festive outfits that make celebrations extra special.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-card-bg">👕</div>
+          <div class="cat-card-gradient"></div>
+          <div class="cat-card-content">
+            <div class="cat-card-tag">Kids'</div>
+            <h3>Everyday Comfort</h3>
+            <p>Comfortable, durable everyday wear for active kids.</p>
+          </div>
+          <div class="cat-card-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOORS -->
+<section id="floors">
+  <div class="max-w">
+    <div class="floors-intro reveal">
+      <div class="section-tag" style="justify-content:center"><div class="section-tag-line"></div><span>Store Layout</span><div class="section-tag-line"></div></div>
+      <h2 class="section-title" style="text-align:center">Explore By <em>Floor</em></h2>
+      <p>Bangalore Stores is a large multi-floor fashion destination with dedicated sections for every member of the family. Navigate our organized floors to find exactly what you're looking for.</p>
+    </div>
+
+    <div class="floors-layout reveal">
+      <!-- Floor 1: Men's -->
+      <div class="floor-row">
+        <div class="floor-label">
+          <div class="floor-num">G</div>
+          <div class="floor-name">Ground Floor</div>
+        </div>
+        <div class="floor-cards">
+          <div class="floor-item">
+            <div class="floor-item-icon">👔</div>
+            <h4>Formal Shirts & Trousers</h4>
+            <p>Crisp office-ready formals</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">👕</div>
+            <h4>Casual Wear</h4>
+            <p>T-shirts, polos, casual shirts</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">👖</div>
+            <h4>Jeans & Denims</h4>
+            <p>Latest fits and washes</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">🧣</div>
+            <h4>Everyday Essentials</h4>
+            <p>Daily comfort clothing</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">✨</div>
+            <h4>Trend Collections</h4>
+            <p>Latest season arrivals</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floor 2: Women's -->
+      <div class="floor-row floor-row-women">
+        <div class="floor-label">
+          <div class="floor-num">1</div>
+          <div class="floor-name">First Floor</div>
+        </div>
+        <div class="floor-cards">
+          <div class="floor-item">
+            <div class="floor-item-icon">🥻</div>
+            <h4>Saree Collection</h4>
+            <p>Silk, cotton, georgette & more</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">👘</div>
+            <h4>Ethnic Wear</h4>
+            <p>Salwar, kameez, lehengas</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">🌺</div>
+            <h4>Festive Collections</h4>
+            <p>Wedding & occasion wear</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">💫</div>
+            <h4>Traditional Clothing</h4>
+            <p>Classic styles & designs</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">🌸</div>
+            <h4>Modern Ethnic</h4>
+            <p>Contemporary ethnic fusion</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floor 3: Suiting -->
+      <div class="floor-row floor-row-suits">
+        <div class="floor-label">
+          <div class="floor-num">2</div>
+          <div class="floor-name">Second Floor</div>
+        </div>
+        <div class="floor-cards">
+          <div class="floor-item">
+            <div class="floor-item-icon">🎩</div>
+            <h4>Premium Suits</h4>
+            <p>Tailored & ready-to-wear suits</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">💼</div>
+            <h4>Formal Wear</h4>
+            <p>Complete formal attire range</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">💒</div>
+            <h4>Wedding Wear</h4>
+            <p>Sherwanis, bandhgalas & more</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">🌟</div>
+            <h4>Occasion Wear</h4>
+            <p>Special event-ready clothing</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">✂️</div>
+            <h4>Suiting Fabric</h4>
+            <p>Premium shirting & suiting cloth</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floor 4: Kids & Family -->
+      <div class="floor-row floor-row-kids">
+        <div class="floor-label">
+          <div class="floor-num">3</div>
+          <div class="floor-name">Third Floor</div>
+        </div>
+        <div class="floor-cards">
+          <div class="floor-item">
+            <div class="floor-item-icon">🧒</div>
+            <h4>Boys Wear</h4>
+            <p>Stylish kids fashion for boys</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">👧</div>
+            <h4>Girls Wear</h4>
+            <p>Cute & trendy girls clothing</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">🎈</div>
+            <h4>Festive Kids</h4>
+            <p>Celebration & occasion outfits</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">🏠</div>
+            <h4>Family Wardrobe</h4>
+            <p>Complete family shopping</p>
+          </div>
+          <div class="floor-item">
+            <div class="floor-item-icon">🛍️</div>
+            <h4>Seasonal Fashion</h4>
+            <p>New arrivals every season</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAREE SPECIAL SECTION -->
+<section id="saree-special">
+  <div class="max-w">
+    <div class="saree-inner">
+      <div class="saree-text reveal">
+        <div class="section-tag"><div class="section-tag-line" style="background:var(--gold)"></div><span>Women's Ethnic</span></div>
+        <h2 class="section-title">A Dedicated Floor for<br><em>Sarees & Ethnic Wear</em></h2>
+        <p>Our first floor is exclusively dedicated to women's ethnic fashion — a rich, vibrant collection of sarees, traditional wear, and modern ethnic styles. Discover hundreds of designs for every occasion.</p>
+        <div class="saree-list">
+          <div class="saree-item"><div class="saree-item-dot"></div><span>Silk Sarees — Kanjivaram, Mysore Silk, Chanderi</span></div>
+          <div class="saree-item"><div class="saree-item-dot"></div><span>Cotton & Daily Wear Sarees</span></div>
+          <div class="saree-item"><div class="saree-item-dot"></div><span>Georgette & Chiffon Sarees</span></div>
+          <div class="saree-item"><div class="saree-item-dot"></div><span>Designer & Festive Sarees</span></div>
+          <div class="saree-item"><div class="saree-item-dot"></div><span>Bridal & Wedding Collections</span></div>
+          <div class="saree-item"><div class="saree-item-dot"></div><span>Salwar Kameez & Churidar Sets</span></div>
+          <div class="saree-item"><div class="saree-item-dot"></div><span>Lehengas & Festive Sets</span></div>
+        </div>
+      </div>
+      <div class="saree-visual reveal reveal-delay-2">
+        <div class="saree-swatch sw1" data-label="Bridal Red">🥻</div>
+        <div class="saree-swatch sw2" data-label="Royal Blue">🌊</div>
+        <div class="saree-swatch sw3" data-label="Emerald Green">🌿</div>
+        <div class="saree-swatch sw4" data-label="Golden Ochre">✨</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="max-w">
+    <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-tag" style="justify-content:center"><div class="section-tag-line"></div><span>Branded Collections</span><div class="section-tag-line"></div></div>
+      <h2 class="section-title">Trusted Brands,<br><em>Affordable Prices</em></h2>
+      <p style="font-size:14px;color:var(--charcoal-light);line-height:1.8;margin-top:20px;font-weight:300">We carry quality branded clothing collections that combine style, trust, and value — giving you premium fashion without the premium price tag.</p>
+    </div>
+    <div class="brands-grid reveal reveal-delay-1">
+      <div class="brand-card">
+        <span class="brand-icon">🏷️</span>
+        <h4>Quality Brands</h4>
+        <p>Trusted branded garments with assured quality and long-lasting comfort.</p>
+        <span class="brand-badge">Available In-Store</span>
+      </div>
+      <div class="brand-card">
+        <span class="brand-icon">👔</span>
+        <h4>Men's Branded</h4>
+        <p>Branded shirts, trousers, and formal collections for the discerning gentleman.</p>
+        <span class="brand-badge">New Arrivals</span>
+      </div>
+      <div class="brand-card">
+        <span class="brand-icon">👗</span>
+        <h4>Women's Labels</h4>
+        <p>Stylish branded ethnic and contemporary women's fashion.</p>
+        <span class="brand-badge">Festive Special</span>
+      </div>
+      <div class="brand-card">
+        <span class="brand-icon">⭐</span>
+        <h4>Premium Collection</h4>
+        <p>Curated premium branded selections at Bangalore Stores' special value pricing.</p>
+        <span class="brand-badge">Best Value</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section id="why">
+  <div class="max-w">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><div class="section-tag-line"></div><span>Why Choose Us</span><div class="section-tag-line"></div></div>
+      <h2 class="section-title">The Bangalore Stores<br><em>Difference</em></h2>
+    </div>
+    <div class="why-grid reveal reveal-delay-1">
+      <div class="why-card">
+        <div class="why-icon">🏪</div>
+        <h4>Multi-Floor Showroom</h4>
+        <p>Spacious, organized shopping across dedicated floors for each category.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h4>Affordable Pricing</h4>
+        <p>Quality fashion at prices that work for every family budget.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✨</div>
+        <h4>Quality Clothing</h4>
+        <p>Carefully selected garments that look great and last long.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">👨‍👩‍👧‍👦</div>
+        <h4>Family Destination</h4>
+        <p>Everything for everyone — men, women, children, all in one place.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔄</div>
+        <h4>Latest Trends</h4>
+        <p>Always updated with new arrivals across every season and occasion.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h4>Trusted Legacy</h4>
+        <p>Multiple generations of families have shopped and relied on us.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🥻</div>
+        <h4>Saree Specialists</h4>
+        <p>A dedicated floor with hundreds of saree varieties and ethnic wear.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎩</div>
+        <h4>Suiting & Formal</h4>
+        <p>Premium suits, formal wear, and occasion dressing all in one floor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE EXPERIENCE -->
+<section id="experience">
+  <div class="max-w">
+    <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto 60px">
+      <div class="section-tag" style="justify-content:center"><div class="section-tag-line"></div><span>Shopping Experience</span><div class="section-tag-line"></div></div>
+      <h2 class="section-title">Step Inside<br><em>Bangalore Stores</em></h2>
+      <p style="font-size:14px;color:var(--charcoal-light);line-height:1.8;margin-top:20px;font-weight:300">A spacious, organized shopping environment designed around your comfort and convenience.</p>
+    </div>
+    <div class="exp-grid reveal reveal-delay-1">
+      <div class="exp-card">
+        <div class="exp-card-inner"><span>🏬</span></div>
+        <div class="exp-card-text">
+          <h4>Spacious Floors</h4>
+          <p>Multiple floors with wide walkways and organized sections for easy browsing.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-inner"><span>👨‍👩‍👧</span></div>
+        <div class="exp-card-text">
+          <h4>Family-Friendly</h4>
+          <p>Comfortable, welcoming environment where the whole family enjoys shopping.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-inner"><span>🛍️</span></div>
+        <div class="exp-card-text">
+          <h4>Organized Sections</h4>
+          <p>Clearly categorized sections making it easy to find what you're looking for.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-inner"><span>👕</span></div>
+        <div class="exp-card-text">
+          <h4>Huge Variety</h4>
+          <p>Thousands of clothing options across every category, style, and occasion.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-inner"><span>💫</span></div>
+        <div class="exp-card-text">
+          <h4>Festive Collections</h4>
+          <p>Special displays for every festival season with curated occasion wear.</p>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-inner"><span>🤝</span></div>
+        <div class="exp-card-text">
+          <h4>Helpful Staff</h4>
+          <p>Knowledgeable, friendly team ready to assist with your fashion choices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="max-w">
+    <div class="location-grid">
+      <div class="location-text reveal">
+        <div class="section-tag"><div class="section-tag-line" style="background:var(--gold)"></div><span>Find Us</span></div>
+        <h2 class="section-title" style="color:var(--cream)">Visit Bangalore<br><em>Stores</em></h2>
+        <p style="font-size:14px;color:rgba(250,246,239,0.55);line-height:1.9;margin-top:20px;margin-bottom:0;font-weight:300">Come experience CR Patna's most loved fashion destination in person. We are conveniently located in Channarayapatna, Karnataka.</p>
+        <div class="location-cards">
+          <div class="loc-card">
+            <div class="loc-card-icon">📍</div>
+            <div class="loc-card-info">
+              <h5>Store Address</h5>
+              <p>Bangalore Stores, Main Road,<br>Channarayapatna (CR Patna),<br>Hassan District, Karnataka</p>
+            </div>
+          </div>
+          <div class="loc-card">
+            <div class="loc-card-icon">🕐</div>
+            <div class="loc-card-info">
+              <h5>Store Timings</h5>
+              <p>Monday – Saturday: 9:00 AM – 9:00 PM<br>Sunday: 10:00 AM – 8:00 PM</p>
+            </div>
+          </div>
+          <div class="loc-card">
+            <div class="loc-card-icon">🚗</div>
+            <div class="loc-card-info">
+              <h5>Getting Here</h5>
+              <p>Easily accessible from the main town area. Parking available nearby.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="location-map reveal reveal-delay-2">
+        <div class="map-container">
+          <div class="map-ripple"></div>
+          <div class="map-ripple"></div>
+          <div class="map-ripple"></div>
+          <div class="map-pin-wrapper">
+            <div class="map-pin"><div class="map-pin-inner">🏬</div></div>
+          </div>
+          <div class="map-label">Bangalore Stores</div>
+          <div class="map-sub">Channarayapatna · Karnataka</div>
+          <div class="map-cta">
+            <a href="https://maps.google.com/?q=Channarayapatna+Karnataka" target="_blank">Get Directions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="reveal" style="text-align:center;max-width:520px;margin:0 auto 60px">
+      <div class="section-tag" style="justify-content:center"><div class="section-tag-line"></div><span>Get In Touch</span><div class="section-tag-line"></div></div>
+      <h2 class="section-title">Connect With<br><em>Bangalore Stores</em></h2>
+    </div>
+    <div class="contact-grid reveal reveal-delay-1">
+      <div>
+        <div class="contact-phone-card" id="phoneCard">
+          <div class="phone-tag">Call Us Directly</div>
+          <div class="9372795946" id="phoneDisplay">Visit Store<br>for Contact</div>
+          <p style="font-size:12px;color:rgba(250,246,239,0.5);margin-bottom:24px;font-weight:300">Feel free to call us for any enquiries about our collections, availability, or store timing.</p>
+          <div class="phone-actions">
+            <button class="phone-btn phone-btn-call" onclick="alert('Please visit us at Bangalore Stores, CR Patna to get our direct contact number.')">📞 Call Now</button>
+            <button class="phone-btn phone-btn-copy" id="copyBtn" onclick="copyNumber()">📋 Copy Number</button>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:20px 24px;background:rgba(201,162,39,0.06);border:1px solid rgba(201,162,39,0.15)">
+          <p style="font-size:12px;color:var(--charcoal-light);line-height:1.7;font-weight:300">💡 <strong style="color:var(--maroon)">Pro Tip:</strong> Visit us during weekday mornings for the most relaxed, personal shopping experience with our staff's full attention.</p>
+        </div>
+      </div>
+      <div class="contact-info-cards">
+        <div class="contact-info-card">
+          <div class="contact-info-icon">📍</div>
+          <div class="contact-info-text">
+            <h5>Store Address</h5>
+            <p>Bangalore Stores, Main Road, Channarayapatna (CR Patna), Hassan Dist., Karnataka</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🕐</div>
+          <div class="contact-info-text">
+            <h5>Business Hours</h5>
+            <p>Mon–Sat: 9:00 AM – 9:00 PM<br>Sunday: 10:00 AM – 8:00 PM</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🏬</div>
+          <div class="contact-info-text">
+            <h5>Store Floors</h5>
+            <p>Ground Floor: Men's Fashion<br>1st Floor: Women's Ethnic & Sarees<br>2nd Floor: Suits & Formal Wear<br>3rd Floor: Kids & Family</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon">🛍️</div>
+          <div class="contact-info-text">
+            <h5>Specialities</h5>
+            <p>Sarees · Ethnic Wear · Branded Clothing · Family Fashion · Suiting & Formal Wear</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="max-w">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Bangalore Stores</div>
+        <div class="footer-brand-sub">CR Patna · Channarayapatna · Karnataka</div>
+        <p class="footer-brand-desc">CR Patna's most trusted family fashion destination — bringing quality clothing, affordable prices, and a complete wardrobe experience across multiple dedicated floors.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Collections</h5>
+        <ul class="footer-links">
+          <li><a href="#categories">Men's Fashion</a></li>
+          <li><a href="#saree-special">Women's Ethnic</a></li>
+          <li><a href="#saree-special">Saree Collection</a></li>
+          <li><a href="#floors">Suits & Formal</a></li>
+          <li><a href="#categories">Kids Wear</a></li>
+          <li><a href="#brands">Branded Clothing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Store Floors</h5>
+        <ul class="footer-links">
+          <li><a href="#floors">Ground: Men's Floor</a></li>
+          <li><a href="#floors">1st: Women's & Sarees</a></li>
+          <li><a href="#floors">2nd: Suiting & Formal</a></li>
+          <li><a href="#floors">3rd: Kids & Family</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Visit Us</h5>
+        <ul class="footer-links">
+          <li><a href="#location">Store Location</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+        </ul>
+        <div style="margin-top:20px;padding:14px;border:1px solid rgba(201,162,39,0.15);background:rgba(201,162,39,0.04)">
+          <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Store Hours</div>
+          <div style="font-size:12px;color:rgba(250,246,239,0.5);font-weight:300;line-height:1.7">Mon–Sat: 9AM – 9PM<br>Sunday: 10AM – 8PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2024 Bangalore Stores, Channarayapatna. All rights reserved.</div>
+      <div class="footer-bottom-badge">
+        <span>✦</span>
+        <span>CR Patna's Trusted Fashion Destination</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY ACTIONS -->
+<div class="sticky-actions" id="stickyActions">
+  <a href="tel:+91" class="sticky-btn sticky-call">📞 Call Now</a>
+  <a href="https://maps.google.com/?q=Channarayapatna+Karnataka" target="_blank" class="sticky-btn sticky-dir">🗺 Get Directions</a>
+</div>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.cat-tab,.cat-card,.floor-item,.about-card,.brand-card,.why-card,.saree-item,.loc-card,.contact-info-card,.saree-swatch').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('link-hovered'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('link-hovered'));
+});
+
+// LOADER
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hide')},2600)});
+
+// NAV SCROLL
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+  document.getElementById('stickyActions').classList.toggle('visible',window.scrollY>400);
+});
+
+// CATEGORY TABS
+document.querySelectorAll('.cat-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.cat-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// COPY NUMBER
+function copyNumber(){
+  const btn=document.getElementById('copyBtn');
+  navigator.clipboard.writeText('Please visit Bangalore Stores, CR Patna for contact details').then(()=>{
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>{btn.textContent='📋 Copy Number'},2000);
+  });
+}
+</script>
+</body>
+</html>
